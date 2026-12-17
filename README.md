@@ -34,12 +34,11 @@ This installs the skill(s) and the `spyglasses` MCP connector.
 
 The MCP connector talks to `https://www.spyglasses.io/api/mcp` and authenticates
 with **OAuth** — when you add it, your assistant opens a browser to sign in with
-your Spyglasses account (one time). No API key to find or paste.
+your Spyglasses account (one time). There's nothing to copy or paste.
 
 Once connected:
 
-- **Token-scoped tools** work for any report by its public token (from the
-  report's share URL).
+- **Public report tools** work for any report you have the share link to.
 - **Org- and property-scoped tools** (`list_my_organizations`, `list_reports`,
   `list_properties`, and the project/metrics/citation/scoring tools) use your
   account's membership. Reporting and analytics create, edit and spend nothing.
@@ -60,7 +59,7 @@ reference the `spyglasses-reports` skill.
 ## MCP prompts (start here)
 
 Prompts are the easiest entry point — pick one from your assistant's prompt menu
-and give it a report's public token; it drives the right tools for you:
+and give it a report's share link; it drives the right tools for you:
 
 - `analyze_report` — summarize a report and surface key findings
 - `what_to_fix_first` — a prioritized, role-based action plan (SEO/AEO, PR, technical)
@@ -74,7 +73,7 @@ and give it a report's public token; it drives the right tools for you:
 
 ## MCP tools
 
-**Reports (token-scoped** — pass a report `publicToken`): `get_ai_visibility_report`,
+**Public reports** (pass the last part of the share link as `publicToken`): `get_ai_visibility_report`,
 `get_ai_visibility_recommendations`, `get_ai_visibility_grounding`,
 `get_ai_visibility_citations`, `get_site_audit_summary`,
 `list_site_audit_pages`, `get_site_audit_page`.
@@ -151,7 +150,8 @@ Never commit a real dev URL.
 ## Releasing
 
 ```bash
-claude plugin validate .
+# The directory profile needs a recent Claude Code; run it on a clean checkout.
+claude plugin validate --profile directory --strict .
 ```
 
 Bump `version` in `.claude-plugin/plugin.json` (semver) and record changes in

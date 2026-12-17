@@ -9,7 +9,7 @@ This skill runs an **authoring loop**. Score one page against a **set of searche
 every AI assistant the user's plan covers, read the harmonized findings, generate a
 meaning-preserving **rewrite** that addresses them, then **re-score** to confirm the lift,
 repeating only until the content is publish-ready. It drives the `spyglasses` MCP server
-(OAuth, no API key).
+(browser sign-in).
 
 The citation tools are the part of the Spyglasses connector that **writes**. Everything
 they create is the user's own: scoring runs, **draft** rewrites and briefs. Nothing is

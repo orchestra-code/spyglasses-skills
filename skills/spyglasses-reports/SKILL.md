@@ -1,22 +1,22 @@
 ---
 name: spyglasses-reports
-description: Interpret and analyze Spyglasses AI-visibility data — public AI Visibility reports and AI Site Readiness audits (by share link/token), plus the signed-in user's account data such as projects, historical metrics and trends, brand-message drift, citation mix over time, and AI Placement Value / Quality scores. Use when the user shares a Spyglasses report link or token, asks about their AI visibility, share of voice, citations, projects, or trends over time, wants to track how AI describes their brand, or wants to score publishers or placements.
+description: Interpret and analyze Spyglasses AI-visibility data — public AI Visibility reports and AI Site Readiness audits (by share link), plus the signed-in user's account data such as projects, historical metrics and trends, brand-message drift, citation mix over time, and AI Placement Value / Quality scores. Use when the user shares a Spyglasses report link, asks about their AI visibility, share of voice, citations, projects, or trends over time, wants to track how AI describes their brand, or wants to score publishers or placements.
 ---
 
 # Spyglasses
 
 Spyglasses is an AI Visibility platform for marketing and PR firms. This skill helps you read and act on its data through the `spyglasses` MCP server. There are two surfaces:
 
-1. **Public reports** (identified by a public token from a share URL):
+1. **Public reports** (opened with their share link):
    - **AI Visibility Report** — how a brand (or person/product) appears across ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews: brand mentions, **share of voice (SOV)**, **citation rate**, competitor comparison, technical readiness.
    - **AI Site Readiness Audit** — how ready each page of a website is to be read, understood, and cited by AI, scored across seven dimensions.
 2. **The signed-in user's account data** (scoped to a *property* — a brand/site they track): projects, historical metric trends, brand-message drift, citation intelligence, and placement scoring.
 
-The connector authenticates via **OAuth** (no API key) — all account data is **read-only**.
+The user signs in to Spyglasses in their browser when they add the connector. The reporting and analytics tools only read their account; the few tools that write say so below.
 
-## Public report tools (token-scoped)
+## Public report tools
 
-Reports are identified by a **public token** from the share URL (e.g. `…/reports/<token>` or `…/site-audits/<token>`). Pass the `publicToken`:
+A public report is identified by the last part of its share link, after `/reports/` or `/site-audits/`. Anyone with the link can open it, unless its owner set a password. Pass that part as `publicToken`:
 
 - `get_ai_visibility_report` — summary: brand, SOV, per-platform, competitors, technical readiness, top recommendations.
 - `get_ai_visibility_recommendations` — full role-categorized recommendations (SEO/AEO, PR, technical, brand consistency).
@@ -26,9 +26,7 @@ Reports are identified by a **public token** from the share URL (e.g. `…/repor
 - `list_site_audit_pages` — paginated page list (sort/filter by score, intent, search). Find the worst pages before drilling in.
 - `get_site_audit_page` — full detail for one page (scores, findings, metrics, chunk analysis).
 
-If a token isn't available, every report also serves a Markdown snapshot at
-`/<…>/api/reports-markdown/ai-visibility/<token>` and
-`/<…>/api/reports-markdown/site-audit/<token>`.
+If you don't have the share link, use `list_reports` to find the report.
 
 ## Account / organization tools
 
@@ -61,7 +59,7 @@ A pitch list is a named list of publishers a PR team plans to pitch, per propert
 
 ## Recommended workflows
 
-**A report (token given):** call the matching `get_*` tool, lead with the headline numbers (overall score, or SOV + citation rate), then 3–5 grounded findings. For site audits, `list_site_audit_pages` sorted ascending by `overallScore`, then `get_site_audit_page` on the worst few.
+**A report (link given):** call the matching `get_*` tool, lead with the headline numbers (overall score, or SOV + citation rate), then 3–5 grounded findings. For site audits, `list_site_audit_pages` sorted ascending by `overallScore`, then `get_site_audit_page` on the worst few.
 
 **No link given:** `list_reports` (or `list_my_organizations` first if they belong to several orgs) and ask which report.
 
