@@ -3,6 +3,16 @@
 All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.2]
+
+### Changed
+- Clearer wording about how public reports are opened: with their share link. You
+  sign in through your browser, so the plugin never handles a password or key.
+- The icon moved into the manifest folder, where the directory looks for it.
+
+### Added
+- Documentation, support, privacy policy and terms links for the directory listing.
+
 ## [0.6.1]
 
 ### Fixed
