@@ -364,7 +364,7 @@ has been observed). After that the model stays warm.
 
 - **The rewrite is meaning-preserving.** It front-loads, tightens and restructures what the
   page already says. It does **not** invent facts, figures, quotes, customers, dates or
-  credentials. If a check asks for a number the page does not contain, the rewrite says to
+  qualifications. If a check asks for a number the page does not contain, the rewrite says to
   add it rather than making one up. New claims are the user's to add and substantiate.
 - **Superlative hygiene**, especially legal, medical and financial. Matching a "best" or
   "top-rated" search does not mean asserting the page is the best. A superlative survives
