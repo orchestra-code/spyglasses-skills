@@ -106,9 +106,9 @@ range; the hard limit is 25.
 
 ### Provenance is not book-keeping
 
-| `provenance` | Means | Pass it when |
+| `provenance` | Means | Use it when |
 |---|---|---|
-| `tracked` | This brand's assistants were **observed** running the search | It came out of `list_tracked_fanouts`. Pass its `groundingSearchId` too, which lets the SERP checks reuse stored standings |
+| `tracked` | This brand's assistants were **observed** running the search | It came out of `list_tracked_fanouts`. Include its `groundingSearchId` too, which lets the SERP checks reuse stored standings |
 | `freetext` | The user typed it | The user gave you the wording. This is the default |
 | `generated_unverified` | You or a tool suggested it | You invented it, or a model proposed it |
 
@@ -132,7 +132,7 @@ can rank for them, and reports how many exist in `siteScopedCount` and
 - A **comparison** fan-out naming both brands ("Us vs CompetitorX") is an ordinary
   scoreable row and is always listed.
 
-Pass `includeSiteScoped: true` / `includeCompetitorNamed: true` only to *show* the evidence,
+Use `includeSiteScoped: true` / `includeCompetitorNamed: true` only to *show* the evidence,
 never to pick something to score.
 
 ## Tools
@@ -162,7 +162,7 @@ never to pick something to score.
   Provide **exactly one** content source. `platforms` defaults to every assistant the plan
   covers that is live; naming one outside the plan is refused with the allowed list.
   `pageType` is `product | homepage | informational | press_release | general | unknown`
-  (default `informational`) and drives the rewrite template. Pass `outlineId` when the draft
+  (default `informational`) and drives the rewrite template. Include `outlineId` when the draft
   was written from a brief.
 - `get_citation_audit(auditId)` The poll target and the whole picture: `status`,
   `progressPercent`, `composite` (`score`, `low`, `high`, `contentScore`, `weights`),
@@ -194,7 +194,7 @@ today.
 ### The single-run (legacy) tools
 
 - `score_citation_pipeline(propertyId, fanOutQuery, groundingSearchId?, pageType?, {propertyPageId | url | draftMarkdown}, metaTitle?, metaDescription?)`
-  One query, ChatGPT only. Returns `runId`. Pass `groundingSearchId` when the query came from
+  One query, ChatGPT only. Returns `runId`. Include `groundingSearchId` when the query came from
   `list_tracked_fanouts`, which marks it `tracked` rather than hand-entered.
 - `get_pipeline_run(runId)` Status, `overallScore`, `progressPercent`, `gateResults` with
   `summary` and `recommendations`, `revisionIds`, and a `readiness` verdict whose
@@ -238,7 +238,7 @@ a draft, which does not.
 Some checks are reported and deliberately left out of the number. **Named in searches**, how
 often an assistant writes the brand or domain into its own searches, is the strongest signal
 visible and no rewrite moves it, so it sits next to the score rather than in it. Present it
-as a diagnostic, never as something the next pass will fix.
+as a diagnostic, never as something the next round will fix.
 
 **Recommendations arrive grouped.** `get_citation_audit` returns them under
 `recommendations.consensus`, `recommendations.platformSpecific` and
@@ -258,9 +258,9 @@ as a diagnostic, never as something the next pass will fix.
 | Verdict | What it means | What to do |
 |---|---|---|
 | `pending` | Nothing has finished scoring yet, so the verdict is not meaningful | Keep polling. Do **not** act on a pending verdict |
-| `revise_again` | There is real headroom; at least one assistant's selection checks are not passing | Run one `revise_citation_audit` → `rescore_revision` pass, then re-check |
+| `revise_again` | There is real headroom; at least one assistant's selection checks are not passing | Run one `revise_citation_audit` → `rescore_revision` round, then re-check |
 | `publish_ready` | Every assistant that finished passes its selection checks and the combined score clears the bar | **STOP.** Tell the user to publish it; content has to be live to climb |
-| `plateaued` | The last pass did not move the score beyond its range | **STOP.** Present the best version (`readiness.bestAuditId`) and suggest a manual edit |
+| `plateaued` | The last round did not move the score beyond its range | **STOP.** Present the best version (`readiness.bestAuditId`) and suggest a manual edit |
 | `regressed` | The rewrite made at least one assistant meaningfully worse, even though the combined score held up | **STOP.** The version was held back. Present the **previous** one, named by `readiness.bestAuditId`, and say which assistants fell (`readiness.regressedPlatforms`) |
 
 `regressed` is the one that is easy to miss, because the combined number alone will not tell
@@ -270,7 +270,7 @@ the live page is untouched and the draft is still there if the user disagrees.
 
 **Whenever `readiness.assistantInstruction` is present it is an explicit STOP.** Honour it.
 Do not re-revise a `publish_ready`, `plateaued` or `regressed` audit unless the user asks.
-A reasonable cap is **2 to 3 revise passes**; if the page is not publish-ready by then, hand
+A reasonable cap is **2 to 3 revise rounds**; if the page is not publish-ready by then, hand
 back the best version and explain what still needs a human edit.
 
 The single-run loop uses the same verdicts minus `regressed`, and names its best version
@@ -311,7 +311,7 @@ the first place".
 3. Present the brief. **Keep the provenance labels.** A search marked
    `generated_unverified` is one we suggested; presenting it as one this brand's assistants
    were observed running is the single mistake this flow exists to prevent.
-4. "Score the draft" means `score_citation_audit` in draft mode: pass the written text as
+4. "Score the draft" means `score_citation_audit` in draft mode, with the written text as
    `draftMarkdown`, the brief's searches as the query set, the same `pageType`, and
    `outlineId`. It then scores against the same searches the brief was built from. A draft
    scored against a different set answers a different question.
@@ -398,7 +398,7 @@ has been observed). After that the model stays warm.
 6. If `revise_again`: say it will spend credits, call `revise_citation_audit(auditId)`, poll
    `get_revision`, show the change log, then `rescore_revision(revisionId)` and poll
    `get_citation_audit` on the returned `auditId`.
-7. Repeat step 6 until `publish_ready`, `plateaued` or `regressed`, or the 2 to 3 pass cap.
+7. Repeat step 6 until `publish_ready`, `plateaued` or `regressed`, or the 2 to 3 round cap.
    Then present the final markdown, meta and JSON-LD from the best version and tell the user
    to publish it.
 

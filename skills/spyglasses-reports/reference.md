@@ -60,7 +60,7 @@ A composite **0–100** score of how valuable a citation from a publisher domain
 - **ACA — AI Citation Accessibility (35%)** — how accessible the domain is to AI citation crawlers (citation-bot market share it allows vs. blocks).
 - **ATI — AI Training Influence (25%)** — the domain's influence on AI training data, with brand-domain uplift when scored in a brand's context.
 
-Outputs: composite **AIPVS** (0–100), **tier** + label (**Premium / Strong / Moderate / Limited**), **AI impact multiplier** (~0.40–1.00, the citation/training multiplier applied to organic authority), **confidence** (`exact` | `estimated`) with a reason, and per-layer detail. `needsEnrichment: true` means the publisher's organic metrics haven't been fetched yet, so the score is an estimate. Scored **in general** (publisher only) or **in a brand's context** (pass `propertyId` → category relevance + ATI uplift).
+Outputs: composite **AIPVS** (0–100), **tier** + label (**Premium / Strong / Moderate / Limited**), **AI impact multiplier** (~0.40–1.00, the citation/training multiplier applied to organic authority), **confidence** (`exact` | `estimated`) with a reason, and per-layer detail. `needsEnrichment: true` means the publisher's organic metrics haven't been fetched yet, so the score is an estimate. Scored **in general** (publisher only) or **in a brand's context** (with `propertyId`, which adds category relevance + ATI uplift).
 
 ## AI Placement Quality Score (PQS) — `score_placement_quality`
 

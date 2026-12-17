@@ -31,14 +31,14 @@ If you don't have the share link, use `list_reports` to find the report.
 ## Account / organization tools
 
 - `list_my_organizations` — the organizations the user belongs to. Use when they belong to more than one.
-- `list_reports` — reports for one of the user's organizations (defaults to their org; pass `organizationId` if they have several). Start here when the user hasn't given a specific link.
+- `list_reports` — reports for one of the user's organizations (their own by default, or the one named by `organizationId` if they have several). Start here when the user hasn't given a specific link.
 - `list_properties` — the brands/sites (properties) on the account, with the organization and role. **Start here for any account-data question** — every property tool needs a `propertyId` from this list. (Bulk-imported sales prospects are excluded unless `includeProspects` is set.)
 
 ## Property-scoped tools (need a `propertyId` from `list_properties`)
 
 - `list_projects` — a property's projects (bundled, time-bound tracking efforts): type, status, date range, goals, counts.
 - `get_project_insights` — a project's deep insights: metric deltas (consistency, SOV, mentions, citations, citation rate) start→now, a weekly trend series, goals + first-hit details, the annotation timeline, key insights, next steps. (Matches the project's exported report.)
-- `get_metrics_history` — AI-visibility metrics over time (one point per report / nightly run): SOV, mentions, citations, citation rate, per-platform. Pass `projectId` to also get grounding-search ranking trends scoped to that project's queries.
+- `get_metrics_history` — AI-visibility metrics over time (one point per report / nightly run): SOV, mentions, citations, citation rate, per-platform. Add `projectId` to also get grounding-search ranking trends scoped to that project's queries.
 - `get_consistency_history` — brand-consistency score over time (overall + per platform).
 - `get_message_tracking` — how often each tracked **key message** is pulled through into AI answers over time (mention rate per message + first/latest/change).
 - `get_answer_summaries` — **message drift**: the full answer text AI platforms gave for **one** tracked query, bucketed by week (one representative answer per week per platform). Omit `query` to first list the tracked queries, then pick one.
@@ -46,14 +46,14 @@ If you don't have the share link, use `list_reports` to find the report.
 
 ## Scoring tools
 
-- `score_publisher_value` — **AI Placement Value Score (AIPVS, 0–100)** for one or more publisher domains: how valuable a citation from that domain is for AI visibility. Pass `propertyId` to score in a brand's context (category relevance + uplift), or omit it to score in general. Returns score, tier, AI impact multiplier, per-layer detail, and `needsEnrichment`.
-- `score_placement_quality` — **AI Placement Quality Score (PQS, 0–100)** for a prospective placement (type, position, editorial control, link attribute). Pass `publisherDomain` (and optionally `propertyId`) to also get the publisher's AIPVS and the combined **total placement value** (AIPVS × PQS ÷ 100).
+- `score_publisher_value` — **AI Placement Value Score (AIPVS, 0–100)** for one or more publisher domains: how valuable a citation from that domain is for AI visibility. Add `propertyId` to score in a brand's context (category relevance + uplift), or omit it to score in general. Returns score, tier, AI impact multiplier, per-layer detail, and `needsEnrichment`.
+- `score_placement_quality` — **AI Placement Quality Score (PQS, 0–100)** for a prospective placement (type, position, editorial control, link attribute). Add `publisherDomain` (and optionally `propertyId`) to also get the publisher's AIPVS and the combined **total placement value** (AIPVS × PQS ÷ 100).
 
 ## Pitch list tools (publisher target lists)
 
 A pitch list is a named list of publishers a PR team plans to pitch, per property or per organization. Rows carry Est. Traffic, DataForSEO Domain Rank (a third-party reference, not an AIPVS input), the AIPVS tier, how often AI cited the publisher for the brand's tracked prompts in a window, a status (Target / Pitched / Placed / Declined) and a note.
 
-- `list_pitch_lists` — the pitch lists for one property (`propertyId`) or the organization-level lists of one organization (`organizationId`); pass exactly one. Each row carries item, placed, brand and project-goal counts and whether the list is shared. Read-only.
+- `list_pitch_lists` — the pitch lists for one property (`propertyId`) or the organization-level lists of one organization (`organizationId`). It takes exactly one of the two. Each row carries item, placed, brand and project-goal counts and whether the list is shared. Read-only.
 - `get_pitch_list` — one list's rows with publisher basics, brand, status, note, citation counts for the window (`window`: 30, 90 or 365 days, default 90), placements and the "suggest Placed" flag; `includeAipvs: true` scores each brand/domain pair; `limit` (default 200, max 500) pages large lists. Rows whose brand is a hidden scoring-only brand read "Not tracked"; rows with no brand count citations across every tracked brand in the organization. Read-only.
 - `add_pitch_list_publishers` — **writes inside the user's own account** and spends nothing: adds up to 200 domains (with an optional shared `note`) to a list given by `listId`, or by `name` within a `propertyId` or `organizationId` (finds an existing list by that name or creates it). Rows added to an organization list this way carry no brand. New publishers are looked up and scored in the background; poll `get_pitch_list` for scores.
 
@@ -67,7 +67,7 @@ A pitch list is a named list of publishers a PR team plans to pitch, per propert
 
 **Message drift:** `get_message_tracking` for the numeric pull-through trend, then `get_answer_summaries` (list queries → pick one → fetch its weekly answers) and compare the weekly answers yourself to narrate how the wording changes.
 
-**Scoring publishers:** `score_publisher_value` (pass `propertyId` for brand context). For a specific placement, `score_placement_quality`.
+**Scoring publishers:** `score_publisher_value`, with `propertyId` for brand context. For a specific placement, `score_placement_quality`.
 
 **Building a pitch list:** score candidates with `score_publisher_value`, then save the ones worth pitching with `add_pitch_list_publishers` (confirm the list name with the user first, since it writes). Review the list with `get_pitch_list`, reading Domain Rank as a familiar reference and the AIPVS tier as the AI-readiness signal, and treat rows AI already cites as the stronger targets.
 
