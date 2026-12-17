@@ -107,20 +107,22 @@ credits**; `reweight_citation_audit` is free. Nothing is ever published.
 
 ## Local development & testing
 
-Test the plugin without publishing it. The MCP `url` is environment-overridable
-(`${SPYGLASSES_MCP_URL:-https://www.spyglasses.io/api/mcp}`).
+Test the plugin without publishing it. The connector URL in `.mcp.json` has to stay
+a plain `https://` address: Claude on the web and the desktop app don't expand
+environment variables there. To test against a dev server, add it as its own connector.
 
 ```bash
-# Point at a dev MCP endpoint (kept out of the repo). Use a publicly reachable
-# HTTPS URL (e.g. an ngrok tunnel) — the OAuth browser redirect must reach it.
-export SPYGLASSES_MCP_URL=https://<your-dev-host>/api/mcp
+# Optional: add a dev MCP endpoint (kept out of the repo). Use a publicly reachable
+# HTTPS URL (e.g. an ngrok tunnel); the OAuth browser redirect must reach it.
+claude mcp add --transport http spyglasses-dev https://<your-dev-host>/api/mcp
 
 # Fastest loop — load the plugin from this directory (no install/marketplace).
 # Edit files, then run /reload-plugins inside Claude Code to pick up changes.
 claude --plugin-dir .
 
 # Inside Claude Code:
-#   /mcp                         → connect (completes the OAuth sign-in once)
+#   /mcp                         → connect (completes the OAuth sign-in once); when using
+#                                  spyglasses-dev, disable the plugin's own connector here
 #   /spyglasses:spyglasses-reports
 ```
 
@@ -132,14 +134,15 @@ To exercise the full marketplace + install flow against a local checkout:
 /plugin install spyglasses@spyglasses-skills
 ```
 
-See `.env.example` for the variables. Never commit a real dev URL.
+Never commit a real dev URL.
 
-> **Don't run the production and dev connectors at once.** Both report the same
-> MCP server name and expose overlapping tool names (the dev endpoint is a
-> superset of prod), so enabling both in one conversation collides. On Claude.ai,
+> **Don't run the production and dev connectors at once.** They expose overlapping
+> tool names (the dev endpoint is a superset of prod), so enabling both in one
+> conversation collides. On Claude.ai,
 > add the dev endpoint as a separate, distinctly-named connector (e.g.
 > `Spyglasses (dev)`) and toggle connectors per conversation; in Claude Code,
-> disable the installed `spyglasses` plugin while `--plugin-dir .` is active. The
+> disable the installed `spyglasses` plugin while `--plugin-dir .` is active, and turn
+> off the plugin's production connector in `/mcp`. The
 > dev MCP host must be a stable public HTTPS origin and the dev server's
 > `NEXT_PUBLIC_SITE_URL` must match it, or OAuth discovery fails. See the
 > monorepo `README.md` → "Testing the MCP server & skills locally" for the full
@@ -152,5 +155,5 @@ claude plugin validate .
 ```
 
 Bump `version` in `.claude-plugin/plugin.json` (semver) and record changes in
-`CHANGELOG.md` for every release. To submit to the community directory, see
-https://clau.de/plugin-directory-submission.
+`CHANGELOG.md` for every release. Manage the directory
+listing at https://claude.ai/directory/manage.
