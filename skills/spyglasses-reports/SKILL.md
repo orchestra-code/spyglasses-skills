@@ -16,7 +16,7 @@ The user signs in to Spyglasses in their browser when they add the connector. Th
 
 ## Public report tools
 
-A public report is identified by the last part of its share link, after `/reports/` or `/site-audits/`. Anyone with the link can open it, unless its owner set a password. Pass that part as `publicToken`:
+These tools open a report from its share link. Give them the last part of the link, after `/reports/` or `/site-audits/`:
 
 - `get_ai_visibility_report` — summary: brand, SOV, per-platform, competitors, technical readiness, top recommendations.
 - `get_ai_visibility_recommendations` — full role-categorized recommendations (SEO/AEO, PR, technical, brand consistency).
@@ -71,7 +71,7 @@ A pitch list is a named list of publishers a PR team plans to pitch, per propert
 
 **Building a pitch list:** score candidates with `score_publisher_value`, then save the ones worth pitching with `add_pitch_list_publishers` (confirm the list name with the user first, since it writes). Review the list with `get_pitch_list`, reading Domain Rank as a familiar reference and the AIPVS tier as the AI-readiness signal, and treat rows AI already cites as the stronger targets.
 
-If a tool says you're not signed in, tell the user to complete the connector's OAuth sign-in.
+If a tool says you're not signed in, tell the user to reconnect Spyglasses from their assistant's connector settings.
 
 ## Generating visualizations
 

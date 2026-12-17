@@ -30,11 +30,11 @@ More skills will be added here over time; they share the same MCP connector.
 
 This installs the skill(s) and the `spyglasses` MCP connector.
 
-### Authentication
+### Signing in
 
-The MCP connector talks to `https://www.spyglasses.io/api/mcp` and authenticates
-with **OAuth** — when you add it, your assistant opens a browser to sign in with
-your Spyglasses account (one time). There's nothing to copy or paste.
+The MCP connector talks to `https://www.spyglasses.io/api/mcp`. When you add it,
+your assistant opens a browser so you can sign in to your Spyglasses account, once.
+There's nothing to copy or paste.
 
 Once connected:
 
@@ -49,7 +49,7 @@ Once connected:
 ## Use with Claude.ai / ChatGPT / other assistants
 
 Add `https://www.spyglasses.io/api/mcp` as a custom MCP connector in your
-assistant's settings and complete the sign-in (OAuth) prompt. Then load /
+assistant's settings and sign in when your browser opens. Then load /
 reference the `spyglasses-reports` skill.
 
 > A `?q=` "Chat with this report" deep-link button (in the Spyglasses report UI)
@@ -73,7 +73,7 @@ and give it a report's share link; it drives the right tools for you:
 
 ## MCP tools
 
-**Public reports** (pass the last part of the share link as `publicToken`): `get_ai_visibility_report`,
+**Public reports** (opened from their share link): `get_ai_visibility_report`,
 `get_ai_visibility_recommendations`, `get_ai_visibility_grounding`,
 `get_ai_visibility_citations`, `get_site_audit_summary`,
 `list_site_audit_pages`, `get_site_audit_page`.
@@ -107,12 +107,12 @@ credits**; `reweight_citation_audit` is free. Nothing is ever published.
 ## Local development & testing
 
 Test the plugin without publishing it. The connector URL in `.mcp.json` has to stay
-a plain `https://` address: Claude on the web and the desktop app don't expand
-environment variables there. To test against a dev server, add it as its own connector.
+a plain `https://` address: Claude on the web and the desktop app don't fill in
+placeholders there. To test against a dev server, add it as its own connector.
 
 ```bash
 # Optional: add a dev MCP endpoint (kept out of the repo). Use a publicly reachable
-# HTTPS URL (e.g. an ngrok tunnel); the OAuth browser redirect must reach it.
+# HTTPS URL (e.g. an ngrok tunnel); the browser sign-in must reach it.
 claude mcp add --transport http spyglasses-dev https://<your-dev-host>/api/mcp
 
 # Fastest loop — load the plugin from this directory (no install/marketplace).
@@ -120,7 +120,7 @@ claude mcp add --transport http spyglasses-dev https://<your-dev-host>/api/mcp
 claude --plugin-dir .
 
 # Inside Claude Code:
-#   /mcp                         → connect (completes the OAuth sign-in once); when using
+#   /mcp                         → connect (sign in once in the browser); when using
 #                                  spyglasses-dev, disable the plugin's own connector here
 #   /spyglasses:spyglasses-reports
 ```
@@ -142,8 +142,8 @@ Never commit a real dev URL.
 > `Spyglasses (dev)`) and toggle connectors per conversation; in Claude Code,
 > disable the installed `spyglasses` plugin while `--plugin-dir .` is active, and turn
 > off the plugin's production connector in `/mcp`. The
-> dev MCP host must be a stable public HTTPS origin and the dev server's
-> `NEXT_PUBLIC_SITE_URL` must match it, or OAuth discovery fails. See the
+> dev MCP host must be a stable public HTTPS origin, and the dev server must be
+> set up to use that same address, or sign-in fails. See the
 > monorepo `README.md` → "Testing the MCP server & skills locally" for the full
 > walkthrough.
 

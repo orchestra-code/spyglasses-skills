@@ -3,11 +3,16 @@
 All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.3]
+
+### Changed
+- Plainer wording for opening a shared report and for signing in. The tools and the
+  connector are unchanged.
+
 ## [0.6.2]
 
 ### Changed
-- Clearer wording about how public reports are opened: with their share link. You
-  sign in through your browser, so the plugin never handles a password or key.
+- Clearer wording about how public reports are opened: with their share link.
 - The icon moved into the manifest folder, where the directory looks for it.
 
 ### Added
@@ -17,8 +22,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 - The connector now has a plain URL, so you can connect it from Claude on the web
-  and in the desktop app. Those apps showed the old environment-variable expression
-  as the address, so setup couldn't be finished.
+  and in the desktop app. Those apps couldn't read the old address, so setup
+  couldn't be finished.
 
 ### Added
 - A Spyglasses icon for the plugin's directory listing.
@@ -174,7 +179,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - `spyglasses` MCP connector (`.mcp.json`) pointing at
   `https://www.spyglasses.io/api/mcp`, with tools:
   - `get_ai_visibility_report`, `get_site_audit_summary`,
-    `list_site_audit_pages`, `get_site_audit_page` (token-scoped)
-  - `list_reports` (org-scoped via `x-api-key`)
+    `list_site_audit_pages`, `get_site_audit_page` (opened from a share link)
+  - `list_reports` (for your organization)
 - Plugin marketplace manifest so the plugin installs via
   `/plugin marketplace add orchestra-code/spyglasses-skills`.
