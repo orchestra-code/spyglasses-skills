@@ -3,6 +3,20 @@
 All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.1]
+
+### Fixed
+- The connector now has a plain URL, so you can connect it from Claude on the web
+  and in the desktop app. Those apps showed the old environment-variable expression
+  as the address, so setup couldn't be finished.
+
+### Added
+- A Spyglasses icon for the plugin's directory listing.
+
+### Removed
+- The `SPYGLASSES_MCP_URL` override and `.env.example`. To test against a dev
+  server, add it as a separate connector (see the README).
+
 ## [0.6.0]
 
 ### Added
