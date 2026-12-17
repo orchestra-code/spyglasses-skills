@@ -80,7 +80,7 @@ and give it a report's share link; it drives the right tools for you:
 
 **Account / organization:** `list_my_organizations`, `list_reports`, `list_properties`.
 
-**Property-scoped** (pass a `propertyId` from `list_properties`): `list_projects`,
+**Property-scoped** (these need a `propertyId` from `list_properties`): `list_projects`,
 `get_project_insights`, `get_metrics_history`, `get_consistency_history`,
 `get_message_tracking`, `get_answer_summaries`, `get_citation_intelligence`.
 
@@ -113,7 +113,7 @@ placeholders there. To test against a dev server, add it as its own connector.
 ```bash
 # Optional: add a dev MCP endpoint (kept out of the repo). Use a publicly reachable
 # HTTPS URL (e.g. an ngrok tunnel); the browser sign-in must reach it.
-claude mcp add --transport http spyglasses-dev https://<your-dev-host>/api/mcp
+claude mcp add --transport http spyglasses-dev https://your-dev-host.example.com/api/mcp
 
 # Fastest loop — load the plugin from this directory (no install/marketplace).
 # Edit files, then run /reload-plugins inside Claude Code to pick up changes.

@@ -3,6 +3,12 @@
 All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.6.4]
+
+### Changed
+- Plainer wording for how the tools take their inputs. The tools and the connector
+  are unchanged.
+
 ## [0.6.3]
 
 ### Changed
