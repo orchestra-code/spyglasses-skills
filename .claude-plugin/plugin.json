@@ -1,7 +1,7 @@
 {
   "name": "spyglasses",
   "description": "Chat with your Spyglasses AI Visibility data: AI Visibility reports, AI Site Readiness audits, projects, historical trends, brand-message drift, citation intelligence, AI placement scores, and pitch lists.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "author": {
     "name": "Spyglasses",
     "url": "https://www.spyglasses.io"
@@ -10,7 +10,7 @@
   "repository": "https://github.com/orchestra-code/spyglasses-skills",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://www.spyglasses.io/en/docs/mcp",
+  "documentationUrl": "https://www.spyglasses.io/en/docs/mcp/setup#setup-by-assistant",
   "supportUrl": "https://www.spyglasses.io/en/contact",
   "privacyPolicyUrl": "https://www.spyglasses.io/en/legal/privacy-policy",
   "termsOfServiceUrl": "https://www.spyglasses.io/en/legal/terms"
