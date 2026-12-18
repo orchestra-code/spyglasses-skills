@@ -3,6 +3,12 @@
 All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.7.1]
+
+### Changed
+- The skill and its glossary now describe what each tool measures and returns.
+- The documentation link opens the setup guide for each assistant.
+
 ## [0.7.0]
 
 ### Changed

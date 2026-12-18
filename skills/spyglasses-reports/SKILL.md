@@ -5,11 +5,11 @@ description: Interpret and analyze Spyglasses AI-visibility data — public AI V
 
 # Spyglasses
 
-Spyglasses is an AI Visibility platform for marketing and PR firms. This skill helps you read and act on its data through the `spyglasses` MCP server. There are two surfaces:
+Spyglasses is an AI Visibility platform for marketing and PR firms. This skill helps you read and explain its data through the `spyglasses` MCP server. There are two surfaces:
 
 1. **Public reports** (opened with their share link):
    - **AI Visibility Report** — how a brand (or person/product) appears across ChatGPT, Gemini, Claude, Perplexity, and Google AI Overviews: brand mentions, **share of voice (SOV)**, **citation rate**, competitor comparison, technical readiness.
-   - **AI Site Readiness Audit** — how ready each page of a website is to be read, understood, and cited by AI, scored across seven dimensions.
+   - **AI Site Readiness Audit** — scores each page of a website across seven dimensions, such as how much content loads without JavaScript and whether structured data is present.
 2. **The signed-in user's account data** (scoped to a *property* — a brand/site they track): projects, historical metric trends, brand-message drift, citation intelligence, and placement scoring.
 
 The user signs in to Spyglasses in their browser when they add the connector. The reporting and analytics tools only read their account; the few tools that write say so below.
@@ -46,7 +46,7 @@ If you don't have the share link, use `list_reports` to find the report.
 
 ## Scoring tools
 
-- `score_publisher_value` — **AI Placement Value Score (AIPVS, 0–100)** for one or more publisher domains: how valuable a citation from that domain is for AI visibility. Add `propertyId` to score in a brand's context (category relevance + uplift), or omit it to score in general. Returns score, tier, AI impact multiplier, per-layer detail, and `needsEnrichment`.
+- `score_publisher_value` — **AI Placement Value Score (AIPVS, 0–100)** for one or more publisher domains, built from organic authority, AI crawler access and presence in AI training data. Add `propertyId` to score in a brand's context (category relevance + uplift), or omit it to score in general. Returns score, tier, AI impact multiplier, per-layer detail, and `needsEnrichment`.
 - `score_placement_quality` — **AI Placement Quality Score (PQS, 0–100)** for a prospective placement (type, position, editorial control, link attribute). Add `publisherDomain` (and optionally `propertyId`) to also get the publisher's AIPVS and the combined **total placement value** (AIPVS × PQS ÷ 100).
 
 ## Pitch list tools (publisher target lists)
@@ -69,7 +69,7 @@ A pitch list is a named list of publishers a PR team plans to pitch, per propert
 
 **Scoring publishers:** `score_publisher_value`, with `propertyId` for brand context. For a specific placement, `score_placement_quality`.
 
-**Building a pitch list:** score candidates with `score_publisher_value`, then save the ones worth pitching with `add_pitch_list_publishers` (confirm the list name with the user first, since it writes). Review the list with `get_pitch_list`, reading Domain Rank as a familiar reference and the AIPVS tier as the AI-readiness signal, and treat rows AI already cites as the stronger targets.
+**Building a pitch list:** score candidates with `score_publisher_value`, then save the ones the user picks with `add_pitch_list_publishers` (confirm the list name with the user first, since it writes). Review the list with `get_pitch_list`, which shows each publisher's Domain Rank, AIPVS tier and citation count side by side.
 
 If a tool says you're not signed in, tell the user to reconnect Spyglasses from their assistant's connector settings.
 
@@ -85,8 +85,8 @@ Quick reference:
 - **Share of voice (SOV):** % of analyzed queries where the brand is mentioned.
 - **Citation rate:** of answers mentioning the brand, the % that also cite the brand's own domain.
 - **Brand consistency score:** how consistently AI platforms describe the brand vs. its source-of-truth identity.
-- **AIPVS:** value of a citation from a publisher (0–100) → tier (Premium/Strong/Moderate/Limited).
-- **PQS:** quality of a prospective placement (0–100), before combining with AIPVS.
+- **AIPVS:** a publisher score (0–100) → tier (Premium/Strong/Moderate/Limited).
+- **PQS:** a placement score (0–100), before combining with AIPVS.
 
 ## Tone
 

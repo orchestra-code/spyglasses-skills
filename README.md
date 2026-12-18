@@ -140,6 +140,9 @@ Never commit a real dev URL.
 claude plugin validate --profile directory --strict .
 ```
 
+Skill and listing text describes what each tool does and returns, not results it
+might bring.
+
 Bump `version` in `.claude-plugin/plugin.json` (semver) and record changes in
 `CHANGELOG.md` for every release. Manage the directory
 listing at https://claude.ai/directory/manage.
