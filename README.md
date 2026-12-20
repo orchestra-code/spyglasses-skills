@@ -2,7 +2,7 @@
 
 The Spyglasses plugin lets Claude read and explain the data in your
 [Spyglasses](https://www.spyglasses.io) account. It includes the Spyglasses connector,
-which is also listed in the Claude directory, and the `spyglasses-reports` skill.
+which is also listed in the Claude directory, and four skills.
 
 ## Install
 
@@ -16,10 +16,20 @@ Add Spyglasses from the plugin directory in Claude. In Claude Code:
 When you first use it, Claude asks you to sign in to your Spyglasses account in a
 browser window. There's nothing to copy or paste.
 
-## The skill
+## The skills
 
-`spyglasses-reports` tells Claude which Spyglasses tools to call and what their
-numbers mean.
+- `spyglasses-reports` tells Claude which Spyglasses tools to call and what their
+  numbers mean.
+- `agency-setup` writes an agency profile from a short interview: name, logo, colors,
+  fonts, services, pricing, engagement terms and assumptions, document formats, and the
+  client report schedule. The other agency skills read it, and the agency can change it
+  at any time.
+- `ai-visibility-pitch` turns a prospect's AI Visibility report into internal findings
+  notes, a proposal, and a deck in the agency's branding.
+- `client-report` drafts a recurring report for a client from its tracking data,
+  compared with the period before, for the agency to review before sending.
+
+The `samples` folder shows each agency skill's output for a demo agency.
 
 ## The connector's tools
 
