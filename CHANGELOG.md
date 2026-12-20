@@ -4,12 +4,18 @@ All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 Earlier versions are in the repository's history.
 
+## [0.9.0]
+
+### Changed
+- The plugin includes the Spyglasses connector again, alongside the
+  `spyglasses-reports` skill.
+- The README describes the connector's tools and has no setup step for the server.
+
 ## [0.8.1]
 
 ### Changed
 - The `spyglasses-reports` skill is back.
-- The plugin no longer bundles the connector. Add the Spyglasses connector from
-  the Claude directory, or with `claude mcp add` in Claude Code.
+- The connector was left out of this version.
 
 ## [0.8.0]
 

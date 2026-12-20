@@ -5,13 +5,13 @@
     "url": "https://www.spyglasses.io"
   },
   "metadata": {
-    "description": "The Spyglasses plugin for Claude."
+    "description": "The Spyglasses plugin for Claude, with the Spyglasses connector."
   },
   "plugins": [
     {
       "name": "spyglasses",
       "source": "./",
-      "description": "A skill for reading your Spyglasses data with the Spyglasses connector: AI Visibility reports, AI Site Readiness audits, projects, and trends."
+      "description": "Read and explain your Spyglasses data in Claude: AI Visibility reports, AI Site Readiness audits, projects, and trends. Includes the Spyglasses connector."
     }
   ]
 }
