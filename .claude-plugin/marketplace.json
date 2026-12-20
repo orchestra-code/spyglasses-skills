@@ -11,7 +11,7 @@
     {
       "name": "spyglasses",
       "source": "./",
-      "description": "Read and explain your Spyglasses data in Claude: AI Visibility reports, AI Site Readiness audits, projects, and trends. Includes the Spyglasses connector."
+      "description": "Read and explain your Spyglasses data in Claude: AI Visibility reports, AI Site Readiness audits, projects, and trends, plus agency proposals and client reports. Includes the Spyglasses connector."
     }
   ]
 }
