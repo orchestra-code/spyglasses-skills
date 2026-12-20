@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "spyglasses": {
-      "type": "http",
-      "url": "https://www.spyglasses.io/api/mcp"
-    }
-  }
-}
