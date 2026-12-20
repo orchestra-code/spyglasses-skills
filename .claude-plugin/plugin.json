@@ -1,7 +1,7 @@
 {
   "name": "spyglasses",
-  "description": "A skill for reading your Spyglasses data with the Spyglasses connector: AI Visibility reports, AI Site Readiness audits, projects, and trends.",
-  "version": "0.8.1",
+  "description": "Read and explain your Spyglasses data in Claude: AI Visibility reports, AI Site Readiness audits, projects, historical trends, citation data, placement scores, and pitch lists. Includes the Spyglasses connector.",
+  "version": "0.9.0",
   "author": {
     "name": "Spyglasses",
     "url": "https://www.spyglasses.io"

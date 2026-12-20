@@ -1,25 +1,8 @@
 # spyglasses-skills
 
-The Spyglasses plugin adds a skill that helps Claude read and explain the data in your
-[Spyglasses](https://www.spyglasses.io) account.
-
-## What it does
-
-The `spyglasses-reports` skill tells Claude which Spyglasses tools to call and what
-their numbers mean: AI Visibility reports, AI Site Readiness audits, projects,
-historical metrics, message tracking, citation data, placement scores, and pitch lists.
-
-## Connect Spyglasses
-
-The skill works with the Spyglasses connector, which is listed in the Claude directory.
-Add the connector from the directory and sign in to your Spyglasses account in the
-browser window that opens. In Claude Code, add it with:
-
-```
-claude mcp add --transport http spyglasses https://www.spyglasses.io/api/mcp
-```
-
-The few tools that change anything in your account say so in their descriptions.
+The Spyglasses plugin lets Claude read and explain the data in your
+[Spyglasses](https://www.spyglasses.io) account. It includes the Spyglasses connector,
+which is also listed in the Claude directory, and the `spyglasses-reports` skill.
 
 ## Install
 
@@ -30,11 +13,33 @@ Add Spyglasses from the plugin directory in Claude. In Claude Code:
 /plugin install spyglasses@spyglasses-skills
 ```
 
+When you first use it, Claude asks you to sign in to your Spyglasses account in a
+browser window. There's nothing to copy or paste.
+
+## The skill
+
+`spyglasses-reports` tells Claude which Spyglasses tools to call and what their
+numbers mean.
+
+## The connector's tools
+
+- **Shared reports**, opened from their share link: AI Visibility reports (summary,
+  recommendations, AI searches, cited sources) and AI Site Readiness audits (summary,
+  page list, one page's detail).
+- **Your account**: your organizations, reports, and properties.
+- **A property's data**: projects, metrics and brand-consistency history, key-message
+  tracking, weekly answer text, and citation data.
+- **Scores**: publisher scores (AIPVS) and placement scores (PQS).
+- **Pitch lists**: read lists, and add publishers to a list.
+
+Tools that change anything in your account say so in their descriptions. The
+[MCP documentation](https://www.spyglasses.io/en/docs/mcp) lists every tool.
+
 ## Data
 
-The plugin itself contains only instructions. It runs nothing on your computer and
-sends nothing anywhere. The Spyglasses connector sends your requests to
-`https://www.spyglasses.io/api/mcp`. See the
+The plugin runs nothing on your computer and reads no local files. The connector sends
+your requests to the Spyglasses server at `https://www.spyglasses.io/api/mcp` and
+returns the data your account can see. See the
 [privacy policy](https://www.spyglasses.io/en/legal/privacy-policy).
 
 ## License
