@@ -5,13 +5,13 @@
     "url": "https://www.spyglasses.io"
   },
   "metadata": {
-    "description": "Claude skills and an MCP connector for the Spyglasses AI Visibility platform: chat with your AI Visibility reports and site audits."
+    "description": "The Spyglasses plugin for Claude, with the Spyglasses MCP connector."
   },
   "plugins": [
     {
       "name": "spyglasses",
       "source": "./",
-      "description": "Chat with your Spyglasses AI Visibility reports, site audits, projects, and trends, and interpret their scores. Bundles the Spyglasses MCP connector."
+      "description": "Connects Claude to your Spyglasses account: AI Visibility reports, AI Site Readiness audits, projects, and trends. Bundles the Spyglasses MCP connector."
     }
   ]
 }
