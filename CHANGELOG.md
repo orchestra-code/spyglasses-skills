@@ -4,6 +4,14 @@ All notable changes to the Spyglasses Claude plugin are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 Earlier versions are in the repository's history.
 
+## [0.10.1]
+
+### Changed
+- The README's data section describes the files and web pages the agency skills use.
+
+### Removed
+- The `samples` folder. The plugin holds only the connector and the skills.
+
 ## [0.10.0]
 
 ### Added
