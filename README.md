@@ -29,8 +29,6 @@ browser window. There's nothing to copy or paste.
 - `client-report` drafts a recurring report for a client from its tracking data,
   compared with the period before, for the agency to review before sending.
 
-The `samples` folder shows each agency skill's output for a demo agency.
-
 ## The connector's tools
 
 - **Shared reports**, opened from their share link: AI Visibility reports (summary,
@@ -47,10 +45,18 @@ Tools that change anything in your account say so in their descriptions. The
 
 ## Data
 
-The plugin runs nothing on your computer and reads no local files. The connector sends
-your requests to the Spyglasses server at `https://www.spyglasses.io/api/mcp` and
-returns the data your account can see. See the
+The plugin is the connector and Markdown instructions; it contains no programs. The
+connector sends your requests to the Spyglasses server at
+`https://www.spyglasses.io/api/mcp` and returns the data your account can see. See the
 [privacy policy](https://www.spyglasses.io/en/legal/privacy-policy).
+
+The agency skills also work with files and public web pages:
+
+- They read and write `agency-profile.md` and save the drafts they produce in the folder
+  or project you're working in. Claude may save a large result there and write a short
+  script to read it.
+- `ai-visibility-pitch` reads the prospect's public web pages. If you have connected
+  DataForSEO yourself, it also requests search data from your DataForSEO account.
 
 ## License
 
