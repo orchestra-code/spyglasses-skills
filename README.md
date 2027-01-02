@@ -1,62 +1,32 @@
-# spyglasses-skills
+# Spyglasses for Claude
 
-The Spyglasses plugin lets Claude read and explain the data in your
-[Spyglasses](https://www.spyglasses.io) account. It includes the Spyglasses connector,
-which is also listed in the Claude directory, and four skills.
+Read and explain the data in your Spyglasses account, in Claude.
 
-## Install
+This plugin has one skill, spyglasses-reports. It tells Claude which Spyglasses tools to call and what their numbers mean.
 
-Add Spyglasses from the plugin directory in Claude. In Claude Code:
+Add the Spyglasses connector to use this skill.
 
-```
-/plugin marketplace add orchestra-code/spyglasses-skills
-/plugin install spyglasses@spyglasses-skills
-```
+## What you can ask about
 
-When you first use it, Claude asks you to sign in to your Spyglasses account in a
-browser window. There's nothing to copy or paste.
+- **Shared reports:** AI Visibility reports and AI Site Readiness audits, opened from their share link.
+- **Your account:** your organizations, reports, and properties.
+- **A property's data:** projects, metrics over time, brand consistency, key messages, weekly answer text, and citation data.
+- **Scores:** publisher scores and placement scores.
+- **Pitch lists:** read a list, or add publishers to one.
 
-## The skills
+For example:
 
-- `spyglasses-reports` tells Claude which Spyglasses tools to call and what their
-  numbers mean.
-- `agency-setup` writes an agency profile from a short interview: name, logo, colors,
-  fonts, services, pricing, engagement terms and assumptions, document formats, and the
-  client report schedule. The other agency skills read it, and the agency can change it
-  at any time.
-- `ai-visibility-pitch` turns a prospect's AI Visibility report into internal findings
-  notes, a proposal, and a deck in the agency's branding.
-- `client-report` drafts a recurring report for a client from its tracking data,
-  compared with the period before, for the agency to review before sending.
+- "Explain this AI Visibility report."
+- "How has our share of voice changed since October?"
+- "Which pages scored lowest in our last site audit?"
 
-## The connector's tools
+## Data and privacy
 
-- **Shared reports**, opened from their share link: AI Visibility reports (summary,
-  recommendations, AI searches, cited sources) and AI Site Readiness audits (summary,
-  page list, one page's detail).
-- **Your account**: your organizations, reports, and properties.
-- **A property's data**: projects, metrics and brand-consistency history, key-message
-  tracking, weekly answer text, and citation data.
-- **Scores**: publisher scores (AIPVS) and placement scores (PQS).
-- **Pitch lists**: read lists, and add publishers to a list.
+- **The plugin:** contains instructions only. It runs no code and stores nothing.
+- **What is sent:** when Claude uses the connector, it sends your request to Spyglasses under the account you signed in with.
+- **What comes back:** the data your account can see.
 
-Tools that change anything in your account say so in their descriptions. The
-[MCP documentation](https://www.spyglasses.io/en/docs/mcp) lists every tool.
-
-## Data
-
-The plugin is the connector and Markdown instructions; it contains no programs. The
-connector sends your requests to the Spyglasses server at
-`https://www.spyglasses.io/api/mcp` and returns the data your account can see. See the
-[privacy policy](https://www.spyglasses.io/en/legal/privacy-policy).
-
-The agency skills also work with files and public web pages:
-
-- They read and write `agency-profile.md` and save the drafts they produce in the folder
-  or project you're working in. Claude may save a large result there and write a short
-  script to read it.
-- `ai-visibility-pitch` reads the prospect's public web pages. If you have connected
-  DataForSEO yourself, it also requests search data from your DataForSEO account.
+Tools that change anything in your account say so in their descriptions.
 
 ## License
 

@@ -1,14 +1,12 @@
 {
   "name": "spyglasses",
-  "description": "Read and explain your Spyglasses data in Claude: AI Visibility reports, AI Site Readiness audits, projects, historical trends, citation data, placement scores, and pitch lists. Agencies can draft prospect proposals and recurring client reports from that data. Includes the Spyglasses connector.",
-  "version": "0.10.1",
+  "description": "A skill for reading your Spyglasses data with the Spyglasses connector: AI Visibility reports, AI Site Readiness audits, projects, and trends.",
+  "version": "0.11.0",
   "author": {
     "name": "Spyglasses",
     "url": "https://www.spyglasses.io"
   },
   "homepage": "https://www.spyglasses.io",
   "repository": "https://github.com/orchestra-code/spyglasses-skills",
-  "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://www.spyglasses.io/en/legal/privacy-policy"
+  "license": "MIT"
 }
